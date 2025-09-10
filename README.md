@@ -1,143 +1,65 @@
-# IOT Based Water Level Indicator
+##*****💧 IoT Water Level Indicator****##
+🎯 Objective
 
-## Introduction
+This project demonstrates an IoT-based water level monitoring system.
+It uses a Tkinter GUI to simulate a water tank where you can visually track and control the tank’s water level.
 
-The IOT based Water Level Indicator is the mini project under MCA course. The user can get water level through mobile app. The project is well suited for the following scenario:-
+--
 
-1. one pump for all action; tank, sprinkler for farm and garden.
-2. valve locking system (One valve at a time).
-3. Use of moisture sensor for garden.
-4. Time based watering for farm.
-5. Need info on display, Android app.
+##🛠 Tools & Technologies##
 
-The following image is the prototype of the project.
+Language: Python 3.x
 
-![Project protoype](./documentation/diagrams/prototype.jpg)
+Framework: Tkinter (for GUI)
 
-## Features
+Simulator: Custom Tkinter simulation
 
-1. Realtime water level, pump status and value status.
-2. Android app.
-3. Manual remote control pump control.
-4. Automatic sprinker system according to moisture content.
-5. LCD display for showing status.
-6. Show system log on Android app and Web app.
+Dependencies: Standard Python libraries (no external install needed)
 
-## Hardware modules
 
-1. Main board module.
-2. Water tank module.
-3. valve switching module.
+--
+##🚀 Setup Instructions##
 
-### Main board Module Components
+Clone this repository:
 
-1. Raspberry Pi Zero W
-2. Relay (220V - 5V)
-3. LEDs - 2 (Red & green)
+git clone https://github.com/your-username/iot-water-level-indicator.git
+cd iot-water-level-indicator
 
-### Water Tank Module Components
 
-1. Touch pads - 5
-2. Ultrasonic sensor - 1
-3. Atmega328p - 1
+Run the simulation:
 
-### Valve Switching Components
+python3 app.py
 
-1. Solenoid valve - 3
-2. Atmega328p - 1
 
-Notes:-
+--
+##💻 Simulation Details##
 
-1. The communication between the modules is via I2C communication.
-2. All the data is stored in firebase.
+The GUI displays a water tank with live level indicators.
 
-## Project Design
+Control buttons allow you to Fill or Empty and half
+e current status is shown (Empty, Half, Full).
+<img width="1363" height="735" alt="Screenshot from 2025-09-10 06-22-29" src="https://github.com/user-attachments/assets/8b7bd5cf-2df6-49eb-8519-22af055a1095" />
 
-![Project Design](./documentation/diagrams/fritzing-project-design_bb.png)
 
-## Libraries
+<img width="1363" height="735" alt="Screenshot from 2025-09-10 06-20-48" src="https://github.com/user-attachments/assets/14271043-c3d9-4a0c-9152-50665de36ff7" />
 
-### tank Module
+<img width="1363" height="735" alt="Screenshot from 2025-09-10 06-21-37" src="https://github.com/user-attachments/assets/4fd2b6fd-2ba5-4422-aa8e-39dd597f5af9" />
 
-1. wire.h - for I2C communication
+--
+##⚡ Challenges Faced##
 
-### valve Modulex
+Designing a simple Tkinter interface for real-time water level changes.
 
-1. wire.h - for I2C communication
+Ensuring smooth status updates without GUI freezing.
 
-### Main Module
 
-1. RPi_I2C_driver library (included with code) - for LCD
-2. RPi.GPIO library - for GPIO
-3. os - for running bash commands
-4. subprocess - for getting values from bash commands
-5. time - for sleep related functions
-6. datetime - for detecting current date and time
-7. pyrebase - for firebase connectivity
-8. socket - for working with web requests
+--
+##🌟 Future Improvements##
 
-## Firebase Database Design
+Connect with actual IoT sensors (e.g., ultrasonic sensor on a tank).
 
-![Firebase Design](./documentation/diagrams/firebase.png)
+Add notifications (e.g., when tank is full/empty).
 
-## Files and folders explained
+Store and visualize water usage logs on a cloud dashboard.
 
-### Folders
-
-1. documentation/abstract: contains the project abstract.
-2. documentation/Diagrams: contains important figures drawn using draw.io, fritzing designs and exports and firebase design.
-3. project-reviews/Zeroth-review-presentation: contains presentation done for zeroth review.
-4. project-reviews/first-review: contains user stories submitted in first review.
-5. project-reviews/final-review: contains user stories submitted in final review.
-6. src - Contains the source code.
-   1. android-app: contains the code for android app.
-   2. main-board-module: contains code for Raspberry Pi Zero W.
-   3. tank-module: contains embedded C code for Atmega328p. This micro-controller will be placed at water Tank.
-   4. valve-switching-module: conatins embedded C code for ATmega328p. This micro-controller will be placed at the main pipeline junction.
-7. diagnostics: code to test each sensors used in the project.
-
-### Diagnostics
-
-The diagnostics include:-
-
-1. Main board
-   1. I2C communication
-   2. Internet status
-   3. LCD display
-   4. LED control
-   5. Relay control
-2. Tank control
-   1. I2C communication
-   2. Touch pads
-   3. Ultrasonic sensor
-3. Valve control
-   1. I2C communication
-   2. Moisure sensor
-   3. Solenoid valve
-
-## Setup Development Environment
-
-### Install Raspberry Pi Requirements
-
-1. Install python3 requirements.
-   `sudo pip3 install requirements.txt`
-
-### System process settings
-
-To make the python code run at boot as background. Follow the following steps:-
-
-1. Edit rc.local as adminstrator.
-
-   `sudo nano /etc/rc.local`
-
-2. Add internetStatus.py python program to run at boot as background process along with astrik(&) symbol.
-
-   `sudo python3 /home/pi/CET-MCA-S5-MiniProject-IOT_based_Water_Level_Indicator/diagnostics/main-board/internetStatus &`
-
-3. Save the rc.local file.
-4. Reboot
-
-## Contributors
-
-1. [Sashwat K](https://www.sashwat.in/)
-2. [Vijitha V Nair](https://github.com/vijimalu)
+✨ A simple yet powerful project to learn IoT concepts with GUI simulation!
